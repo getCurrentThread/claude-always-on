@@ -1,2 +1,4 @@
 session-id.txt
 watchdog.log
+service.log
+install-nssm.log
