@@ -16,7 +16,16 @@ function Get-Agents {
 
 $id = if (Test-Path $IdFile) { (Get-Content $IdFile -Raw).Trim() }
 $s  = if ($id) { Get-Agents | Where-Object { $_.id -eq $id } | Select-Object -First 1 }
-if ($s -and $s.pid) { exit 0 }   # alive
+if ($s -and $s.pid) {
+    # Remote Control state is only visible in the transcript: a "bridge_status" line when it connects, an
+    # "informational" line naming it when it drops. A dropped link never comes back without a restart.
+    $rc = Get-ChildItem (Join-Path $env:USERPROFILE ".claude\projects\*\$($s.sessionId).jsonl") |
+        Select-String '"subtype":"(bridge_status|informational)"' | ForEach-Object { $_.Line | ConvertFrom-Json } |
+        Where-Object { $_.content -match 'remote.control' } | Select-Object -Last 1
+    if (-not $rc -or $rc.subtype -eq 'bridge_status') { exit 0 }   # alive and reachable
+    $out = & $claude stop $id 2>&1
+    "{0:s} remote control dropped ({1}), stop -> {2}" -f (Get-Date), $rc.content, ($out -join ' | ') | Add-Content $log
+}
 
 # A just-crashed session is respawned by the built-in daemon within ~20s; if we race it, the extra
 # copy ends up in state "failed" and is harmless.

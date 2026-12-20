@@ -8,6 +8,7 @@ A scheduled task runs `watchdog.ps1` at logon and every 5 minutes:
 | The session recorded in `session-id.txt` | The watchdog |
 |---|---|
 | is running | does nothing |
+| is running, but Remote Control has dropped | stops it with `claude stop <id>` and continues it as below |
 | has stopped | continues it: `claude --bg --resume <sessionId>` |
 | does not exist (first run, or the file was deleted) | starts one in the Desktop folder and records its job id: `claude --bg -n always-on --model haiku --add-dir %USERPROFILE% --remote-control` |
 
@@ -46,6 +47,21 @@ again (`Start-ScheduledTask 'Claude Always-On'`).
 
 Anyone who can reach the session through Remote Control can run administrator commands on this PC.
 
+## Remote Control restart
+
+After some drops, Remote Control does not reconnect by itself, though the session keeps running. Two
+examples are a session archived from claude.ai and a Remote Control server that stays unreachable for
+about 30 minutes. Only the session transcript, `~/.claude/projects/*/<sessionId>.jsonl`, shows this state.
+Claude Code writes a `bridge_status` line there when Remote Control connects, and an `informational` line
+that names Remote Control when it drops. When the last of these lines is an `informational` one, the
+watchdog restarts the session. Remote Control then reconnects on the same claude.ai URL. The watchdog
+logs each restart with the line that triggered it.
+
+These transcript lines are undocumented. They were observed on Claude Code 2.1.353 for a session
+archived from claude.ai, and other drops are assumed to write the same kind of line. A restart ends the
+task that the session was working on. If Remote Control does not come back, the watchdog restarts the
+session again at each run, every 5 minutes, until it connects.
+
 ## Trust repair
 
 `claude --bg` does not start in a folder that Claude Code does not trust. When a start is refused with
@@ -59,7 +75,7 @@ the trust dialog.
 | File | Holds |
 |---|---|
 | `session-id.txt` | the job id of the session (not the session id, which `/clear` changes). Other tools can read it to tell whether they run in the always-on session. |
-| `watchdog.log` | one line per resume, start or trust repair, and nothing while the session is running. It is not rotated. |
+| `watchdog.log` | one line per Remote Control drop, resume, start or trust repair, and nothing while the session is running. It is not rotated. |
 
 Neither is committed.
 
