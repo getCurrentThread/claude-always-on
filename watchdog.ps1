@@ -7,10 +7,13 @@ param(
 )
 $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
 $log    = Join-Path $PSScriptRoot 'watchdog.log'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8   # claude prints UTF-8; decoded as CP949, a Korean session name can break the JSON
 
 function Get-Agents {
+    # can't tell the state: do nothing rather than spawn a duplicate
+    $ErrorActionPreference = 'Stop'   # -ErrorAction Stop does not end the script when ConvertFrom-Json throws
     $json = & $claude agents --json --all
-    if ($LASTEXITCODE -ne 0) { exit 1 }   # can't tell the state: do nothing rather than spawn a duplicate
+    if ($LASTEXITCODE -ne 0) { exit 1 }
     $json | ConvertFrom-Json | ForEach-Object { $_ }   # 5.1 emits a JSON array as one object; unroll it
 }
 
