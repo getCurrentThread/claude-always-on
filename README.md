@@ -37,6 +37,19 @@ updates it. Run `install.ps1` again if you move the folder.
 The task has two triggers, each repeating every 5 minutes: one at logon and one from the time of install.
 The second is there because the first only starts repeating at the next logon.
 
+### Update an existing installation on `main`
+
+The default branch is now `master`. If your installed clone is still on `main`, run this once in
+the installation folder so `git pull` follows `master`:
+
+```powershell
+git branch -m main master
+git fetch --prune origin
+git branch --set-upstream-to=origin/master master
+git remote set-head origin --auto
+git pull --ff-only
+```
+
 ## Elevation
 
 The task runs elevated, so the session it starts can run administrator commands (`nssm`, service
