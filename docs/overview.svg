@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">One session, checked every five minutes</title>
+<desc id="diagram-desc">On Windows, a scheduled task at logon or an NSSM service at boot runs the watchdog. It reads the saved job ID and session state, then checks the transcript of a running session. The watchdog leaves a running session alone if there is no recorded drop, resumes a stopped session or a session with a dropped Remote Control link, and starts a session when no matching job exists. It skips the check if it cannot read the session list.</desc>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f8fa; --surface: #ffffff; --border: #d0d7de;
+    --ink: #1f2328; --muted: #505c68; --route: #657380;
+    --blue: #0963c0; --blue-soft: #ddf0ff; --green: #1a6b39; --green-soft: #e4f6e9;
+    --amber: #895500; --amber-soft: #fff1ce;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --panel: #151b23; --surface: #10161e; --border: #343d48;
+      --ink: #f0f6fc; --muted: #abb7c3; --route: #8c9aaa;
+      --blue: #80bcff; --blue-soft: #152e48; --green: #8cdaab; --green-soft: #163425;
+      --amber: #f0c46d; --amber-soft: #362912;
+    }
+  }
+  .canvas { fill: var(--bg); stroke: var(--border); }
+  .panel { fill: var(--panel); stroke: var(--border); }
+  .surface { fill: var(--surface); stroke: var(--border); }
+  .band { fill: var(--panel); }
+  .blue { color: var(--blue); fill: var(--blue-soft); }
+  .green { color: var(--green); fill: var(--green-soft); }
+  .amber { color: var(--amber); fill: var(--amber-soft); }
+  .tile, .icon { stroke: currentColor; }
+  .tile { stroke-width: 1; }
+  .focus { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.25; }
+  .line { fill: none; stroke: var(--route); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow { marker-end: url(#arrow); }
+  .arrowhead, .junction { fill: var(--route); }
+  .icon { fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  .signal { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 15 100; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .signal { animation: travel 1.4s ease-out 2; }
+  }
+  @keyframes travel {
+    from { stroke-dashoffset: 15; opacity: 0; }
+    20%, 75% { opacity: 0.9; }
+    to { stroke-dashoffset: -95; opacity: 0; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { fill: var(--ink); font-size: 28px; font-weight: 700; }
+  .subtitle { fill: var(--muted); font-size: 16px; }
+  .label { fill: var(--ink); font-size: 19px; font-weight: 650; }
+  .strong { fill: var(--ink); font-size: 16px; font-weight: 650; }
+  .body { fill: var(--muted); font-size: 15px; }
+  .small { fill: var(--muted); font-size: 14px; }
+  .code { fill: var(--ink); font-size: 14px; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+</style>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto">
+    <path d="M1 1 L7 4 L1 7 Z" class="arrowhead"/>
+  </marker>
+  <symbol id="clock" viewBox="0 0 24 24"><g class="icon"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="service" viewBox="0 0 24 24"><g class="icon"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01m4-9h4m-4 9h4"/></g></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><g class="icon"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M6 11h3l2-4 3 7 2-3h2"/></g></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><g class="icon"><path d="m5 12 4 4L19 6"/><path d="M8 5a8 8 0 1 0 12 7" opacity=".52"/></g></symbol>
+  <symbol id="cycle" viewBox="0 0 24 24"><g class="icon"><path d="M19.5 9a8 8 0 1 0 0 6M20 4v6h-6"/></g></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><g class="icon"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M12 9v6m-3-3h6"/></g></symbol>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="439" rx="18" class="canvas"/>
+<text x="32" y="49" class="title">One session, checked every five minutes</text>
+<text x="32" y="76" class="subtitle">The Windows watchdog keeps a background Claude Code session available through Remote Control.</text>
+<path d="M 250 175 H 277 V 223 M 250 277 H 277 V 223" class="line"/>
+<path d="M 277 223 H 317" class="line arrow"/>
+<path d="M 567 223 H 615 V 143 M 615 223 V 323" class="line"/>
+<path d="M 615 143 H 657" class="line arrow"/>
+<path d="M 615 223 H 657" class="line arrow"/>
+<path d="M 615 323 H 657" class="line arrow"/>
+<circle cx="277" cy="223" r="3.2" class="junction"/>
+<circle cx="615" cy="223" r="3.2" class="junction"/>
+<path d="M 277 223 H 315" pathLength="100" class="signal" style="animation-delay:200ms"/>
+<path d="M 569 223 H 653" pathLength="100" class="signal" style="animation-delay:600ms"/>
+<rect x="32" y="133" width="218" height="84" rx="13" class="panel"/>
+<g class="blue">
+<rect x="46" y="153" width="44" height="44" rx="10" class="tile blue"/>
+<use href="#clock" x="54.8" y="161.8" width="26.4" height="26.4"/>
+</g>
+<text x="102" y="166" class="strong">Scheduled task</text>
+<text x="102" y="190" class="body">At logon</text>
+<rect x="32" y="235" width="218" height="84" rx="13" class="panel"/>
+<g class="blue">
+<rect x="46" y="255" width="44" height="44" rx="10" class="tile blue"/>
+<use href="#service" x="54.8" y="263.8" width="26.4" height="26.4"/>
+</g>
+<text x="102" y="268" class="strong">NSSM service</text>
+<text x="102" y="292" class="body">At boot</text>
+<rect x="319" y="133" width="248" height="180" rx="13" class="focus"/>
+<g class="blue">
+<rect x="338" y="151" width="51" height="51" rx="10" class="tile blue"/>
+<use href="#pulse" x="348.2" y="161.2" width="30.599999999999998" height="30.599999999999998"/>
+</g>
+<text x="338" y="232" class="label">Watchdog</text>
+<text x="338" y="258" class="small">Read the saved job ID and state.</text>
+<text x="338" y="280" class="small">Check the transcript if running.</text>
+<rect x="660" y="105" width="268" height="76" rx="13" class="panel"/>
+<g class="green">
+<rect x="673" y="122" width="42" height="42" rx="10" class="tile green"/>
+<use href="#tick" x="681.4" y="130.4" width="25.2" height="25.2"/>
+</g>
+<text x="727" y="135" class="strong">Keep running</text>
+<text x="727" y="157" class="small">No Remote Control drop</text>
+<rect x="660" y="185" width="268" height="92" rx="13" class="panel"/>
+<g class="amber">
+<rect x="673" y="209" width="42" height="42" rx="10" class="tile amber"/>
+<use href="#cycle" x="681.4" y="217.4" width="25.2" height="25.2"/>
+</g>
+<text x="727" y="215" class="strong">Resume the session</text>
+<text x="727" y="236" class="small">Stopped or link dropped.</text>
+<text x="727" y="255" class="small">Stop a dropped job first.</text>
+<rect x="660" y="285" width="268" height="76" rx="13" class="panel"/>
+<g class="blue">
+<rect x="673" y="302" width="42" height="42" rx="10" class="tile blue"/>
+<use href="#plus" x="681.4" y="310.4" width="25.2" height="25.2"/>
+</g>
+<text x="727" y="315" class="strong">Start a session</text>
+<text x="727" y="337" class="small">No matching job. Save its ID.</text>
+<rect x="32" y="379" width="896" height="41" rx="9" class="band"/>
+<text x="49" y="405" class="body">Session list unavailable or invalid? Skip this check without starting another job.</text>
+</svg>
