@@ -3,6 +3,8 @@
 Keeps one background [Claude Code](https://claude.com/claude-code) session available through Remote
 Control on Windows. A watchdog checks it every five minutes and brings it back after it stops.
 
+[한국어](README.ko.md)
+
 ![A scheduled task or NSSM service runs the watchdog, which checks the session and leaves it running, resumes it or starts it according to its state.](docs/overview.svg)
 
 - **Scheduled task**: starts at install and runs again at logon and every five minutes.
