@@ -62,9 +62,9 @@ same_config() { [ "$(jq -S . "$HOME/.claude.json")" = "$(jq -S . "$root/before.j
 
 "$app/install.sh" --label "$label" --dir "$HOME/work" >"$root/install.log" || cat "$root/install.log"
 check "install says that everything below home becomes trusted" grep -q 'Every folder below home then counts as trusted' "$root/install.log"
+check "home is trusted right after install" trusted true
 check "launchd starts the session at install" eventually alive
 check "the job id is saved" eventually grep -qx abcd1234 "$app/session-id.txt"
-check "home is trusted" trusted true
 check "the config keeps its permissions" [ "$(stat -f %Lp "$HOME/.claude.json")" = 600 ]
 check "the first run ends, the session stays" eventually runs 1
 check "launchd runs the check every five minutes" grep -q 'run interval = 300 seconds' <(launchctl print "gui/$UID/$label")
@@ -108,6 +108,12 @@ check "uninstall unloads the agent" eventually eval '! loaded'
 check "uninstall removes the plist" [ ! -e "$HOME/Library/LaunchAgents/$label.plist" ]
 check "uninstall leaves the session running" alive
 check "uninstall restores the config" same_config
+
+kill -9 "$(cat "$state/pid")"
+watchdog
+check "a launch renews lost trust" alive
+"$app/trust.sh" restore >/dev/null
+check "and that is restored too" same_config
 
 "$app/trust.sh" grant >/dev/null
 rm "$app/home-trust.json"

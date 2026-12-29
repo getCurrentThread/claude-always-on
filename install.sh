@@ -28,10 +28,11 @@ for tool in claude jq; do
     command -v $tool >/dev/null || { echo "$tool is not on PATH" >&2; exit 1; }
 done
 cat <<EOF
-The watchdog marks your home folder ($HOME) as trusted in Claude Code, because the session gets access to all of it.
+This marks your home folder ($HOME) as trusted in Claude Code, because the session gets access to all of it.
 Every folder below home then counts as trusted in every Claude Code session: a repository you clone there can run its
 hooks and settings without the trust dialog. "install.sh --uninstall" takes this back.
 EOF
+"$here/trust.sh" grant   # watchdog.sh repeats it before a launch, in case the entry got lost
 mkdir -p "$(dirname "$plist")"
 # launchd starts jobs with a bare PATH and none of the shell profile's variables. Keep the PATH that finds claude (and
 # whatever the session's hooks and MCP servers run), and the home and config folder that this install is for.

@@ -55,11 +55,11 @@ Windows에서 Claude Code가 `Workspace not trusted` 메시지와 함께 백그�
 밖에 쓰는 경우는 이때뿐입니다. 신뢰 확인 창을 띄우지 않고 바탕 화면 폴더 또는
 `-Dir`로 지정한 폴더를 신뢰하도록 설정합니다.
 
-macOS에서는 감시 스크립트가 세션을 시작하기 전에 **홈 폴더**를 신뢰하도록 설정합니다. Claude
-Code 2.1.352는 신뢰하지 않는 홈 폴더를 `--add-dir`로 받지 않고, 신뢰 확인 창에서 홈 폴더를
-허용해도 그 세션에만 적용하기 때문입니다. 이렇게 설정하면 **홈 아래의 모든 폴더가 모든 Claude
-Code 세션에서 신뢰된 것으로 처리됩니다.** 홈 아래에 복제한 저장소는 신뢰 확인 창 없이 자체 훅과
-설정을 실행할 수 있습니다.
+macOS에서는 설치 프로그램이 **홈 폴더**를 신뢰하도록 설정하고, 이 항목이 사라졌으면 감시
+스크립트가 세션을 시작하기 전에 다시 설정합니다. Claude Code 2.1.352는 신뢰하지 않는 홈 폴더를
+`--add-dir`로 받지 않고, 신뢰 확인 창에서 홈 폴더를 허용해도 그 세션에만 적용하기 때문입니다.
+이렇게 설정하면 **홈 아래의 모든 폴더가 모든 Claude Code 세션에서 신뢰된 것으로 처리됩니다.** 홈
+아래에 복제한 저장소는 신뢰 확인 창 없이 자체 훅과 설정을 실행할 수 있습니다.
 
 [`trust.sh`](trust.sh)는 Claude Code가 쓰는 것과 같은 잠금을 잡고 `~/.claude.json`에서 이 항목
 하나만 바꿉니다. 제거할 때 되돌릴 수 있도록 이전 값은 `home-trust.json`에 남깁니다. 홈 폴더 밖의
@@ -169,7 +169,7 @@ Windows에서 백그라운드 데몬은 기동할 때의 권한을 계속 사용
 |---|---|
 | `session-id.txt` | 작업 ID. `/clear`로 세션 ID가 바뀌어도 다른 도구가 이 ID로 상시 실행 작업을 식별할 수 있습니다. |
 | `watchdog.log` | Remote Control 끊김, 세션 재개·시작, 신뢰 설정 복구 기록. macOS에서는 감시 스크립트의 오류도 기록합니다. 로그 순환을 하지 않습니다. |
-| `home-trust.json` | macOS에서 감시 스크립트가 바꾼 신뢰 항목과 이전 값. |
+| `home-trust.json` | macOS에서 바꾼 신뢰 항목과 이전 값. |
 | `service.log` | 서비스 출력. 주로 감시 스크립트의 오류이며, NSSM이 1MB마다 로그를 순환합니다. |
 | `install-nssm.log` | 마지막 서비스 설치 기록. |
 
@@ -188,7 +188,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\al
 ~/.claude/always-on/install.sh --uninstall
 ```
 
-macOS에서는 감시 스크립트가 바꾼 홈 폴더의 신뢰 항목도 함께 되돌립니다.
+macOS에서는 이 도구가 바꾼 홈 폴더의 신뢰 항목도 함께 되돌립니다.
 
 세션은 계속 실행됩니다. 설치 폴더를 삭제하기 전에 `claude agents`로 작업을 찾아
 `claude stop <jobId>`로 중지하세요.

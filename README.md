@@ -50,10 +50,11 @@ to set `hasTrustDialogAccepted` for that folder in `~/.claude.json`. The next ch
 launch. This is the watchdog's only write outside its own folder. It grants trust to the Desktop
 folder, or the folder you set with `-Dir`, without showing the trust dialog.
 
-On macOS the watchdog marks your **home folder** as trusted before it launches the session. Claude Code
-2.1.352 refuses `--add-dir` for a home folder that is not trusted, and its own dialog trusts home for one
-session only. **Every folder below home then counts as trusted in every Claude Code session**, so a
-repository you clone there can run its hooks and settings without the trust dialog.
+On macOS the installer marks your **home folder** as trusted, and the watchdog renews that before a launch
+if the entry got lost. Claude Code 2.1.352 refuses `--add-dir` for a home folder that is not trusted, and
+its own dialog trusts home for one session only. **Every folder below home then counts as trusted in
+every Claude Code session**, so a repository you clone there can run its hooks and settings without the
+trust dialog.
 
 [`trust.sh`](trust.sh) changes only that one entry in `~/.claude.json`, under the lock Claude Code itself
 uses, and keeps the previous value in `home-trust.json` so that uninstalling can restore it. A `--dir`
@@ -155,7 +156,7 @@ non-elevated daemon, run `claude daemon stop --any` from an elevated prompt, the
 |---|---|
 | `session-id.txt` | The job ID. Other tools can use it to recognize the always-on job even if `/clear` changes the session ID. |
 | `watchdog.log` | Remote Control drops, resumes, starts and trust repairs. On macOS also the watchdog's errors. This file is not rotated. |
-| `home-trust.json` | macOS: the trust entry the watchdog changed and its previous value. |
+| `home-trust.json` | macOS: the changed trust entry and its previous value. |
 | `service.log` | Service output, mainly watchdog errors. NSSM rotates it at 1 MB. |
 | `install-nssm.log` | The last service installation transcript. |
 
@@ -174,7 +175,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\al
 ~/.claude/always-on/install.sh --uninstall
 ```
 
-On macOS this also restores the trust entry of your home folder, if the watchdog changed it.
+On macOS this also restores the trust entry of your home folder, if this tool changed it.
 
 The session keeps running. Find its job with `claude agents` and stop it with `claude stop <jobId>`
 before deleting the installation folder.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Marks the home folder as trusted in ~/.claude.json, or takes that back. claude refuses `--bg --add-dir ~` unless home
 # is trusted, and its own dialog trusts home for one session only. Every folder below home then counts as trusted too.
-# usage: trust.sh grant     (watchdog.sh, before it launches the session)
+# usage: trust.sh grant     (install.sh, and watchdog.sh before it launches the session)
 #        trust.sh restore   (install.sh --uninstall; does nothing unless grant changed the entry)
 here=$(cd "$(dirname "$0")" && pwd)
 marker=$here/home-trust.json   # which entry grant changed, and its value before
