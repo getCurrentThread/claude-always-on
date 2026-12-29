@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" xml:lang="ko" lang="ko" role="img" aria-labelledby="diagram-title diagram-desc">
 <title id="diagram-title">세션 하나를 5분마다 점검</title>
-<desc id="diagram-desc">Windows에서 로그온 시 예약 작업이, 부팅 시에는 NSSM 서비스가 감시 스크립트를 실행할 수 있습니다. 감시 스크립트는 작업 ID와 세션 상태를 읽고, 실행 중이면 세션 기록을 확인합니다. 끊김이 없으면 세션을 유지하고, 멈췄거나 Remote Control 연결이 끊겼으면 재개합니다. 작업 ID가 일치하는 세션이 없으면 새로 시작합니다. 세션 목록을 읽지 못하면 이번 점검을 건너뜁니다.</desc>
+<desc id="diagram-desc">Windows에서 로그온 시 예약 작업이, 부팅 시에는 NSSM 서비스가 감시 스크립트를 실행할 수 있습니다. macOS에서는 로그인할 때 LaunchAgent가 실행합니다. 감시 스크립트는 작업 ID와 세션 상태를 읽고, 실행 중이면 세션 기록을 확인합니다. 끊김이 없으면 세션을 유지하고, 멈췄거나 Remote Control 연결이 끊겼으면 재개합니다. 작업 ID가 일치하는 세션이 없으면 새로 시작합니다. 세션 목록을 읽지 못하면 이번 점검을 건너뜁니다.</desc>
 <style>
   :root {
     --bg: #ffffff; --panel: #f6f8fa; --surface: #ffffff; --border: #d0d7de;
@@ -61,8 +61,8 @@
 </defs>
 <rect x="0.5" y="0.5" width="959" height="439" rx="18" class="canvas"/>
 <text x="32" y="49" class="title">세션 하나를 5분마다 점검</text>
-<text x="32" y="76" class="subtitle">Windows의 감시 스크립트가 백그라운드 Claude Code 세션을 Remote Control로 계속 사용할 수 있게 합니다.</text>
-<path d="M 250 175 H 277 V 223 M 250 277 H 277 V 223" class="line"/>
+<text x="32" y="76" class="subtitle">감시 스크립트가 백그라운드 Claude Code 세션을 Remote Control로 계속 사용할 수 있게 합니다.</text>
+<path d="M 250 143 H 277 V 303 H 250 M 250 223 H 277" class="line"/>
 <path d="M 277 223 H 317" class="line arrow"/>
 <path d="M 567 223 H 615 V 143 M 615 223 V 323" class="line"/>
 <path d="M 615 143 H 657" class="line arrow"/>
@@ -72,20 +72,27 @@
 <circle cx="615" cy="223" r="3.2" class="junction"/>
 <path d="M 277 223 H 315" pathLength="100" class="signal" style="animation-delay:200ms"/>
 <path d="M 569 223 H 653" pathLength="100" class="signal" style="animation-delay:600ms"/>
-<rect x="32" y="133" width="218" height="84" rx="13" class="panel"/>
+<rect x="32" y="107" width="218" height="72" rx="13" class="panel"/>
 <g class="blue">
-<rect x="46" y="153" width="44" height="44" rx="10" class="tile blue"/>
-<use href="#clock" x="54.8" y="161.8" width="26.4" height="26.4"/>
+<rect x="46" y="121" width="44" height="44" rx="10" class="tile blue"/>
+<use href="#clock" x="54.8" y="129.8" width="26.4" height="26.4"/>
 </g>
-<text x="102" y="166" class="strong">예약 작업</text>
-<text x="102" y="190" class="body">로그온 시</text>
-<rect x="32" y="235" width="218" height="84" rx="13" class="panel"/>
+<text x="102" y="137" class="strong">예약 작업</text>
+<text x="102" y="160" class="body">Windows, 로그온 시</text>
+<rect x="32" y="187" width="218" height="72" rx="13" class="panel"/>
 <g class="blue">
-<rect x="46" y="255" width="44" height="44" rx="10" class="tile blue"/>
-<use href="#service" x="54.8" y="263.8" width="26.4" height="26.4"/>
+<rect x="46" y="201" width="44" height="44" rx="10" class="tile blue"/>
+<use href="#service" x="54.8" y="209.8" width="26.4" height="26.4"/>
 </g>
-<text x="102" y="268" class="strong">NSSM 서비스</text>
-<text x="102" y="292" class="body">부팅 시</text>
+<text x="102" y="217" class="strong">NSSM 서비스</text>
+<text x="102" y="240" class="body">Windows, 부팅 시</text>
+<rect x="32" y="267" width="218" height="72" rx="13" class="panel"/>
+<g class="blue">
+<rect x="46" y="281" width="44" height="44" rx="10" class="tile blue"/>
+<use href="#clock" x="54.8" y="289.8" width="26.4" height="26.4"/>
+</g>
+<text x="102" y="297" class="strong">LaunchAgent</text>
+<text x="102" y="320" class="body">macOS, 로그인 시</text>
 <rect x="319" y="133" width="248" height="180" rx="13" class="focus"/>
 <g class="blue">
 <rect x="338" y="151" width="51" height="51" rx="10" class="tile blue"/>
